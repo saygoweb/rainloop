@@ -519,13 +519,7 @@ sub _buildConfigFiles
         );
         return 1 unless defined( my $fileC = $file->getAsRef());
 
-        ${ $fileC } = process(
-        {
-            GUI_ROOT_DIR     => $CWD,
-            PHP_FASTCGI_PASS => Package::FrontEnd::ToolsPhp->getInstance()->socketFor( 'rainloop' )
-        },
-        ${ $fileC }
-    );
+        ${ $fileC } = process( { GUI_ROOT_DIR => $CWD }, ${ $fileC } );
 
         $file->save();
     };
@@ -557,7 +551,13 @@ sub _buildHttpdConfigFile
     );
     return 1 unless defined( my $fileC = $file->getAsRef());
 
-    ${ $fileC } = process( { GUI_ROOT_DIR => $CWD }, ${ $fileC } );
+    ${ $fileC } = process(
+        {
+            GUI_ROOT_DIR     => $CWD,
+            PHP_FASTCGI_PASS => Package::FrontEnd::ToolsPhp->getInstance()->socketFor( 'rainloop' )
+        },
+        ${ $fileC }
+    );
 
     $file->save();
 }
